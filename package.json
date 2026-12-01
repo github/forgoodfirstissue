@@ -37,7 +37,7 @@
     "@octokit/graphql-schema": "^15.26.1",
     "@octokit/plugin-retry": "^8.1.0",
     "@octokit/plugin-throttling": "^11.0.3",
-    "@octokit/types": "^16.0.0",
+    "@octokit/types": "^18.0.0",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/react-infinite-scroller": "^1.2.5",
     "@typescript-eslint/eslint-plugin": "^8.57.1",
