@@ -13,8 +13,8 @@ type RepositoryItemProps = {
 };
 
 export const RepositoryItem = ({ repository }: RepositoryItemProps) => {
-  const [isIssueOpen, setIsIssueOpen] = useState(false);
-  const [isIssuesListVisible, setIsIssuesListVisible] = useState(false);
+  const [issueListState, setIssueListState] = useState<"closed" | "open" | "closing">("closed");
+  const isIssueOpen = issueListState === "open";
 
   dayjs.extend(relativeTime);
   const useLastModified = (date: string) => {
@@ -27,18 +27,15 @@ export const RepositoryItem = ({ repository }: RepositoryItemProps) => {
   const lastModified = useLastModified(repository.last_modified);
 
   useEffect(() => {
-    if (isIssueOpen) {
-      setIsIssuesListVisible(true);
-    } else {
-      const timer = setTimeout(() => setIsIssuesListVisible(false), 300);
-      return () => clearTimeout(timer);
-    }
-  }, [isIssueOpen]);
+    if (issueListState !== "closing") return;
+    const timer = setTimeout(() => setIssueListState("closed"), 300);
+    return () => clearTimeout(timer);
+  }, [issueListState]);
 
   return (
     <div className="repo-item">
       <div id={`repo-${repository.id}`}>
-        <div onClick={() => setIsIssueOpen(!isIssueOpen)}>
+        <div onClick={() => setIssueListState(isIssueOpen ? "closing" : "open")}>
           <RepositoryItemTopBar
             isIssueOpen={isIssueOpen}
             repositoryHasNewIssues={repository.has_new_issues}
@@ -61,7 +58,7 @@ export const RepositoryItem = ({ repository }: RepositoryItemProps) => {
           </div>
         </div>
         <div className={`repo-item__issues-warper ${isIssueOpen ? "open" : ""}`}>
-          {isIssuesListVisible && <IssuesList issues={repository.issues} />}
+          {issueListState !== "closed" && <IssuesList issues={repository.issues} />}
         </div>
       </div>
     </div>
