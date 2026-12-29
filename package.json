@@ -29,7 +29,7 @@
     "react-infinite-scroll-component": "^6.1.1",
     "react-select": "^5.10.2",
     "sass": "^1.98.0",
-    "slugify": "^1.6.8",
+    "slugify": "^1.6.9",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
